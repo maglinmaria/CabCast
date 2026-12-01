@@ -1,0 +1,32 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# Data files
+data/raw/
+data/bronze/
+data/silver/
+data/gold/
+data/quarantine/
+
+# ML artifacts
+mlruns/
+models/
+*.joblib
+*.pkl
+
+# Notebooks
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
