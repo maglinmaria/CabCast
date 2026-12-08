@@ -1,0 +1,464 @@
+{
+  "protocol": {
+    "train_years": [
+      2019,
+      2020
+    ],
+    "validation_year": 2021,
+    "final_test_year": 2022,
+    "final_test_accessed": false,
+    "origin": "last completed hour, 23:00 local time; issued after close",
+    "horizons": "1..24 target following day's 00:00..23:00",
+    "training_origin_stride_days": 3,
+    "weekly_lag": "target demand at t-168h; available 144..167 hours before origin",
+    "nonnegative": "LightGBM Poisson objective plus inference clipping at zero",
+    "best_iteration": 1000,
+    "train_rows": 1551840,
+    "validation_rows": 2321400
+  },
+  "metrics": {
+    "overall": {
+      "lightgbm": {
+        "n": 2321400,
+        "mae": 2.484096524106593,
+        "rmse": 8.514206813280977,
+        "wape_percent": 20.189628469045797
+      },
+      "168_hour_baseline": {
+        "n": 2321400,
+        "mae": 2.683539243559921,
+        "rmse": 9.721710986899065,
+        "wape_percent": 21.81060992751268
+      }
+    },
+    "by_horizon": [
+      {
+        "horizon": 1,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 1.7992629871410875,
+          "rmse": 6.59066161253151,
+          "wape_percent": 27.35338321444068
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 2.1854019126389246,
+          "rmse": 8.317962079180509,
+          "wape_percent": 33.22367904036514
+        }
+      },
+      {
+        "horizon": 2,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 1.4623269106465033,
+          "rmse": 6.681711011678835,
+          "wape_percent": 34.786566396858625
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 1.6687102610493667,
+          "rmse": 8.002024814835602,
+          "wape_percent": 39.69611710657052
+        }
+      },
+      {
+        "horizon": 3,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 1.07944722047833,
+          "rmse": 4.7671829019962795,
+          "wape_percent": 39.71983048361953
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 1.165355388989403,
+          "rmse": 5.600185537671525,
+          "wape_percent": 42.880946493447205
+        }
+      },
+      {
+        "horizon": 4,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 0.8082255416048585,
+          "rmse": 3.6179419962437613,
+          "wape_percent": 47.44328122961938
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 0.8028741276815715,
+          "rmse": 4.0928964681622935,
+          "wape_percent": 47.12915030617137
+        }
+      },
+      {
+        "horizon": 5,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 0.6211949224663843,
+          "rmse": 2.1912893764704786,
+          "wape_percent": 55.489443190521996
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 0.5937761695528561,
+          "rmse": 2.336174223508308,
+          "wape_percent": 53.04020982250051
+        }
+      },
+      {
+        "horizon": 6,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 0.7333040670563232,
+          "rmse": 2.2223303570748936,
+          "wape_percent": 48.06323328365624
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 0.7058464719565779,
+          "rmse": 2.3494746254782894,
+          "wape_percent": 46.263569463455624
+        }
+      },
+      {
+        "horizon": 7,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 1.3303471359744852,
+          "rmse": 4.315508651247687,
+          "wape_percent": 30.303945779591377
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 1.3115120186094598,
+          "rmse": 4.665164868074533,
+          "wape_percent": 29.874901088963412
+        }
+      },
+      {
+        "horizon": 8,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 2.2552526183601334,
+          "rmse": 7.251748349202411,
+          "wape_percent": 27.366377350955883
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 2.1285086585681054,
+          "rmse": 7.52367023823539,
+          "wape_percent": 25.828401958582724
+        }
+      },
+      {
+        "horizon": 9,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 2.7103068707967886,
+          "rmse": 8.676159055438648,
+          "wape_percent": 23.359259794222734
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 2.7765210648746446,
+          "rmse": 9.851922520934204,
+          "wape_percent": 23.92993855322061
+        }
+      },
+      {
+        "horizon": 10,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 2.6070810318838618,
+          "rmse": 8.007163416858747,
+          "wape_percent": 19.58954256681332
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 2.8469165158955803,
+          "rmse": 9.54423798302728,
+          "wape_percent": 21.39166047784921
+        }
+      },
+      {
+        "horizon": 11,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 2.6315831929346785,
+          "rmse": 8.004788314049698,
+          "wape_percent": 17.564686527174544
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 2.971124321530111,
+          "rmse": 9.643149559116473,
+          "wape_percent": 19.83097759594026
+        }
+      },
+      {
+        "horizon": 12,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 2.7788815111395753,
+          "rmse": 8.327204785597921,
+          "wape_percent": 16.897444654169142
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 3.1424864306022227,
+          "rmse": 9.928661019529976,
+          "wape_percent": 19.108403983660004
+        }
+      },
+      {
+        "horizon": 13,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 3.022593895511557,
+          "rmse": 9.05256736364323,
+          "wape_percent": 16.768466569698955
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 3.3410907211165677,
+          "rmse": 10.541651685748018,
+          "wape_percent": 18.53539377108172
+        }
+      },
+      {
+        "horizon": 14,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 3.0765021149864213,
+          "rmse": 9.236390766650208,
+          "wape_percent": 16.61497312243819
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 3.3562574308606874,
+          "rmse": 10.590843956187644,
+          "wape_percent": 18.125821118110913
+        }
+      },
+      {
+        "horizon": 15,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 3.4134749530493704,
+          "rmse": 10.46522071328552,
+          "wape_percent": 17.019110696350406
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 3.6593951925562163,
+          "rmse": 11.672798988963773,
+          "wape_percent": 18.2452347594261
+        }
+      },
+      {
+        "horizon": 16,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 3.5890373209296653,
+          "rmse": 11.229095934437066,
+          "wape_percent": 17.54220998559945
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 3.7582837942620833,
+          "rmse": 12.21459875920127,
+          "wape_percent": 18.369439381405893
+        }
+      },
+      {
+        "horizon": 17,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 3.4022929532334696,
+          "rmse": 10.387895446346217,
+          "wape_percent": 17.250221384188357
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 3.613181700697855,
+          "rmse": 11.390716883460506,
+          "wape_percent": 18.319464283374177
+        }
+      },
+      {
+        "horizon": 18,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 3.6363604552298554,
+          "rmse": 11.473550560355406,
+          "wape_percent": 17.424259081499738
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 3.9262858619798395,
+          "rmse": 12.828046618504457,
+          "wape_percent": 18.813487532231417
+        }
+      },
+      {
+        "horizon": 19,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 3.847234958202098,
+          "rmse": 12.160854692217777,
+          "wape_percent": 18.06917420911014
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 4.169780304988369,
+          "rmse": 13.82679401084169,
+          "wape_percent": 19.584061686672104
+        }
+      },
+      {
+        "horizon": 20,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 3.4196637313449663,
+          "rmse": 10.762589500584106,
+          "wape_percent": 18.311506864973026
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 3.7676402171103645,
+          "rmse": 12.539862312161196,
+          "wape_percent": 20.174840311924594
+        }
+      },
+      {
+        "horizon": 21,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 3.0001283777914085,
+          "rmse": 9.530545710710323,
+          "wape_percent": 19.82413124539294
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 3.345898164900491,
+          "rmse": 11.037583764716938,
+          "wape_percent": 22.108895354516882
+        }
+      },
+      {
+        "horizon": 22,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 2.9293237752099968,
+          "rmse": 9.713417582358517,
+          "wape_percent": 21.33831099937319
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 3.2251227707417938,
+          "rmse": 11.116136378319156,
+          "wape_percent": 23.493023637619263
+        }
+      },
+      {
+        "horizon": 23,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 2.956215782607018,
+          "rmse": 9.988461437607814,
+          "wape_percent": 23.973128661504138
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 3.1762729387438613,
+          "rmse": 11.133146576819884,
+          "wape_percent": 25.757659597301032
+        }
+      },
+      {
+        "horizon": 24,
+        "lightgbm": {
+          "n": 96725,
+          "mae": 2.508274249979386,
+          "rmse": 8.428957680359582,
+          "wape_percent": 25.956723979840856
+        },
+        "168_hour_baseline": {
+          "n": 96725,
+          "mae": 2.766699405531145,
+          "rmse": 9.851609795336806,
+          "wape_percent": 28.631021031751974
+        }
+      }
+    ]
+  },
+  "feature_importance": [
+    {
+      "feature": "target_lag_168h",
+      "gain": 1355612153.8963852,
+      "split": 3785
+    },
+    {
+      "feature": "origin_rolling_24h_mean",
+      "gain": 106622775.81448746,
+      "split": 2084
+    },
+    {
+      "feature": "origin_rolling_168h_mean",
+      "gain": 33354769.409412384,
+      "split": 1675
+    },
+    {
+      "feature": "pickup_zone_id",
+      "gain": 12174848.621936798,
+      "split": 7930
+    },
+    {
+      "feature": "horizon",
+      "gain": 8381153.425830841,
+      "split": 4711
+    },
+    {
+      "feature": "origin_pickup_count",
+      "gain": 3225253.134578705,
+      "split": 1922
+    },
+    {
+      "feature": "origin_lag_168h",
+      "gain": 2129354.0699539185,
+      "split": 1793
+    },
+    {
+      "feature": "target_day_of_week",
+      "gain": 1542174.116809845,
+      "split": 1994
+    },
+    {
+      "feature": "target_month",
+      "gain": 1362087.8350753784,
+      "split": 1320
+    },
+    {
+      "feature": "origin_lag_1h",
+      "gain": 923022.1099777222,
+      "split": 1172
+    },
+    {
+      "feature": "target_is_holiday",
+      "gain": 828086.344909668,
+      "split": 607
+    },
+    {
+      "feature": "origin_lag_24h",
+      "gain": 307545.1759223938,
+      "split": 921
+    },
+    {
+      "feature": "target_is_weekend",
+      "gain": 51478.80931854248,
+      "split": 86
+    }
+  ]
+}

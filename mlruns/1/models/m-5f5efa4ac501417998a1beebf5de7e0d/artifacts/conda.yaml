@@ -1,0 +1,11 @@
+channels:
+- conda-forge
+dependencies:
+- python=3.13.5
+- pip<=26.3
+- pip:
+  - mlflow==3.18.0
+  - lightgbm==4.7.0
+  - numpy==2.5.5
+  - pandas==2.3.3
+name: mlflow-env

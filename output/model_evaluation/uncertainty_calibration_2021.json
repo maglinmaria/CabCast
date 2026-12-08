@@ -1,0 +1,1108 @@
+{
+  "method": "Mondrian Conformalized Quantile Regression (scale-normalized demand-tier CQR over LightGBM Quantile Regression)",
+  "calibrated_at": "2026-12-05T16:04:13.295786+00:00",
+  "protocol": {
+    "train_years": [
+      2019,
+      2020
+    ],
+    "early_stopping_period": "2021-01 through 2021-06",
+    "calibration_period": "2021-07 through 2021-09",
+    "evaluation_period": "2021-10 through 2021-12",
+    "final_test_year": 2022,
+    "final_test_accessed": false,
+    "lower_best_iteration": 361,
+    "upper_best_iteration": 373
+  },
+  "confidence_level": 0.8,
+  "alpha_low": 0.09999999999999998,
+  "alpha_high": 0.9,
+  "scale_floor": 1.0,
+  "calibration_rows": 585120,
+  "q_cal_global": 0.0,
+  "q_cal_by_tier": {
+    "low": 0.0,
+    "moderate": 0.040182378035515255,
+    "high": -0.054129659156379926
+  },
+  "tier_calibration_counts": {
+    "low": 447233,
+    "moderate": 51482,
+    "high": 86405
+  },
+  "q_cal_by_horizon": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0,
+    "10": 0.0,
+    "11": 0.0,
+    "12": 0.0,
+    "13": 0.0,
+    "14": 0.0,
+    "15": 0.0,
+    "16": 0.0,
+    "17": 0.0,
+    "18": 0.0,
+    "19": 0.0,
+    "20": 0.0,
+    "21": 0.0,
+    "22": 0.0,
+    "23": 0.0,
+    "24": 0.0
+  },
+  "horizon_calibration_counts": {
+    "1": 24380,
+    "2": 24380,
+    "3": 24380,
+    "4": 24380,
+    "5": 24380,
+    "6": 24380,
+    "7": 24380,
+    "8": 24380,
+    "9": 24380,
+    "10": 24380,
+    "11": 24380,
+    "12": 24380,
+    "13": 24380,
+    "14": 24380,
+    "15": 24380,
+    "16": 24380,
+    "17": 24380,
+    "18": 24380,
+    "19": 24380,
+    "20": 24380,
+    "21": 24380,
+    "22": 24380,
+    "23": 24380,
+    "24": 24380
+  },
+  "evaluation_2021_q4": {
+    "uncalibrated_quantile": {
+      "n": 585120,
+      "nominal_coverage": 0.8,
+      "empirical_coverage": 0.8960144927536232,
+      "coverage_error": 0.09601449275362317,
+      "mean_width": 11.524024858697764,
+      "median_width": 0.7577572088957206,
+      "p90_width": 38.478643735050994,
+      "below_lower_rate": 0.03933893902105551,
+      "above_upper_rate": 0.0646465682253213,
+      "mean_winkler_score": 16.309450492360927
+    },
+    "calibrated_cqr": {
+      "n": 585120,
+      "nominal_coverage": 0.8,
+      "empirical_coverage": 0.8925519551544983,
+      "coverage_error": 0.09255195515449821,
+      "mean_width": 10.46425890371179,
+      "median_width": 0.7577572088957206,
+      "p90_width": 34.31297199469483,
+      "below_lower_rate": 0.040988173366147115,
+      "above_upper_rate": 0.06645987147935466,
+      "mean_winkler_score": 16.16537661559552
+    },
+    "serving_interval": {
+      "n": 585120,
+      "nominal_coverage": 0.8,
+      "empirical_coverage": 0.8940764287667488,
+      "coverage_error": 0.09407642876674871,
+      "mean_width": 10.570427880321056,
+      "median_width": 0.765059728858609,
+      "p90_width": 34.47597580789868,
+      "below_lower_rate": 0.039513262236806124,
+      "above_upper_rate": 0.06641030899644518,
+      "mean_winkler_score": 15.80201730148991
+    },
+    "by_horizon": [
+      {
+        "horizon": 1,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8927399507793273,
+          "coverage_error": 0.09273995077932728,
+          "mean_width": 8.25878659148759,
+          "median_width": 0.06635134302044146,
+          "p90_width": 28.730592588324146,
+          "below_lower_rate": 0.03634126333059885,
+          "above_upper_rate": 0.07091878589007383,
+          "mean_winkler_score": 14.818416550989152
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8894995898277277,
+          "coverage_error": 0.08949958982772765,
+          "mean_width": 7.556652619230015,
+          "median_width": 0.06635134302044146,
+          "p90_width": 25.620238219990547,
+          "below_lower_rate": 0.03761279737489746,
+          "above_upper_rate": 0.07288761279737489,
+          "mean_winkler_score": 15.203236171326342
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.89019688269073,
+          "coverage_error": 0.09019688269073001,
+          "mean_width": 7.6550556285884115,
+          "median_width": 0.09866565264353135,
+          "p90_width": 25.696984090172418,
+          "below_lower_rate": 0.03699753896636587,
+          "above_upper_rate": 0.07280557834290402,
+          "mean_winkler_score": 14.559946416160692
+        }
+      },
+      {
+        "horizon": 2,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.891960623461854,
+          "coverage_error": 0.09196062346185396,
+          "mean_width": 6.189931263197746,
+          "median_width": 0.06178314908531327,
+          "p90_width": 18.34284012065892,
+          "below_lower_rate": 0.045118949958982774,
+          "above_upper_rate": 0.06292042657916325,
+          "mean_winkler_score": 12.64232769760963
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8908941755537325,
+          "coverage_error": 0.09089417555373247,
+          "mean_width": 5.732709283540852,
+          "median_width": 0.06178314908531327,
+          "p90_width": 17.28864353855977,
+          "below_lower_rate": 0.04491386382280558,
+          "above_upper_rate": 0.06419196062346186,
+          "mean_winkler_score": 13.035079195961039
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8910992616899097,
+          "coverage_error": 0.09109926168990967,
+          "mean_width": 5.779260070798368,
+          "median_width": 0.0824901950134165,
+          "p90_width": 17.28864353855977,
+          "below_lower_rate": 0.044790812141099264,
+          "above_upper_rate": 0.06410992616899097,
+          "mean_winkler_score": 12.801334440152585
+        }
+      },
+      {
+        "horizon": 3,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8988515176374077,
+          "coverage_error": 0.09885151763740763,
+          "mean_width": 4.366596304729242,
+          "median_width": 0.0583746326718105,
+          "p90_width": 11.22645132141402,
+          "below_lower_rate": 0.05065627563576702,
+          "above_upper_rate": 0.050492206726825264,
+          "mean_winkler_score": 9.007561337695938
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8996718621821165,
+          "coverage_error": 0.09967186218211643,
+          "mean_width": 4.112189048347419,
+          "median_width": 0.0583746326718105,
+          "p90_width": 12.112289444039087,
+          "below_lower_rate": 0.049425758818703855,
+          "above_upper_rate": 0.050902378999179654,
+          "mean_winkler_score": 9.26771946537399
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8999179655455292,
+          "coverage_error": 0.09991796554552912,
+          "mean_width": 4.155137238922582,
+          "median_width": 0.06869792568787048,
+          "p90_width": 12.112289444039087,
+          "below_lower_rate": 0.04930270713699754,
+          "above_upper_rate": 0.05077932731747334,
+          "mean_winkler_score": 9.121067543891453
+        }
+      },
+      {
+        "horizon": 4,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8993027071369976,
+          "coverage_error": 0.09930270713699751,
+          "mean_width": 3.2384592271897543,
+          "median_width": 0.056566927128342256,
+          "p90_width": 7.9637279396634115,
+          "below_lower_rate": 0.05922887612797375,
+          "above_upper_rate": 0.04146841673502871,
+          "mean_winkler_score": 6.713602555522253
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9028712059064807,
+          "coverage_error": 0.10287120590648069,
+          "mean_width": 3.115296614852334,
+          "median_width": 0.056566927128342256,
+          "p90_width": 8.593779478788298,
+          "below_lower_rate": 0.05545529122231337,
+          "above_upper_rate": 0.04167350287120591,
+          "mean_winkler_score": 6.856502753962003
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9028712059064807,
+          "coverage_error": 0.10287120590648069,
+          "mean_width": 3.1383720977385594,
+          "median_width": 0.06534245679526951,
+          "p90_width": 8.593779478788298,
+          "below_lower_rate": 0.05545529122231337,
+          "above_upper_rate": 0.04167350287120591,
+          "mean_winkler_score": 6.783603740893118
+        }
+      },
+      {
+        "horizon": 5,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9009023789991797,
+          "coverage_error": 0.10090237899917964,
+          "mean_width": 2.692331256024328,
+          "median_width": 0.06032322670157674,
+          "p90_width": 7.608558838727315,
+          "below_lower_rate": 0.052009844134536506,
+          "above_upper_rate": 0.04708777686628384,
+          "mean_winkler_score": 4.379934430553001
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9041837571780148,
+          "coverage_error": 0.10418375717801476,
+          "mean_width": 2.648820914894369,
+          "median_width": 0.06032322670157674,
+          "p90_width": 8.192676542770597,
+          "below_lower_rate": 0.04897456931911403,
+          "above_upper_rate": 0.0468416735028712,
+          "mean_winkler_score": 4.416475802496177
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9042657916324857,
+          "coverage_error": 0.10426579163248562,
+          "mean_width": 2.6667985654523854,
+          "median_width": 0.07017732819999241,
+          "p90_width": 8.192676542770597,
+          "below_lower_rate": 0.04889253486464315,
+          "above_upper_rate": 0.0468416735028712,
+          "mean_winkler_score": 4.408300785863043
+        }
+      },
+      {
+        "horizon": 6,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9001640689089417,
+          "coverage_error": 0.1001640689089417,
+          "mean_width": 2.9731029739101795,
+          "median_width": 0.13055561243004893,
+          "p90_width": 9.57879011007127,
+          "below_lower_rate": 0.0455701394585726,
+          "above_upper_rate": 0.05426579163248564,
+          "mean_winkler_score": 4.3251899643304945
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9041837571780148,
+          "coverage_error": 0.10418375717801476,
+          "mean_width": 2.9413438537120467,
+          "median_width": 0.13055561243004893,
+          "p90_width": 10.321912160460403,
+          "below_lower_rate": 0.04253486464315012,
+          "above_upper_rate": 0.05328137817883511,
+          "mean_winkler_score": 4.364848609100617
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9041837571780148,
+          "coverage_error": 0.10418375717801476,
+          "mean_width": 2.9532857559077184,
+          "median_width": 0.1332805916716742,
+          "p90_width": 10.321912160460403,
+          "below_lower_rate": 0.04253486464315012,
+          "above_upper_rate": 0.05328137817883511,
+          "mean_winkler_score": 4.369471191678036
+        }
+      },
+      {
+        "horizon": 7,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8659146841673503,
+          "coverage_error": 0.06591468416735025,
+          "mean_width": 5.311019345299859,
+          "median_width": 0.817239992272259,
+          "p90_width": 16.840259223823768,
+          "below_lower_rate": 0.0756357670221493,
+          "above_upper_rate": 0.05844954881050041,
+          "mean_winkler_score": 8.061929577134224
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8652584085315833,
+          "coverage_error": 0.06525840853158327,
+          "mean_width": 4.976151537180039,
+          "median_width": 0.817239992272259,
+          "p90_width": 15.86066629724783,
+          "below_lower_rate": 0.07621000820344545,
+          "above_upper_rate": 0.058531583264971286,
+          "mean_winkler_score": 8.101566517407633
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8669401148482363,
+          "coverage_error": 0.06694011484823625,
+          "mean_width": 5.018872919703115,
+          "median_width": 0.8192548681584688,
+          "p90_width": 15.876174684350843,
+          "below_lower_rate": 0.07452830188679245,
+          "above_upper_rate": 0.058531583264971286,
+          "mean_winkler_score": 7.901077449910329
+        }
+      },
+      {
+        "horizon": 8,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8769073010664479,
+          "coverage_error": 0.07690730106644783,
+          "mean_width": 10.133351940285152,
+          "median_width": 0.9633510659709851,
+          "p90_width": 34.83647348104969,
+          "below_lower_rate": 0.059351927809680065,
+          "above_upper_rate": 0.06374077112387203,
+          "mean_winkler_score": 14.935476029919515
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8740360951599672,
+          "coverage_error": 0.07403609515996712,
+          "mean_width": 9.262357084996381,
+          "median_width": 0.9633510659709851,
+          "p90_width": 31.06510060957071,
+          "below_lower_rate": 0.06164889253486464,
+          "above_upper_rate": 0.06431501230516817,
+          "mean_winkler_score": 14.965883850679557
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8754716981132076,
+          "coverage_error": 0.07547169811320753,
+          "mean_width": 9.354856647536515,
+          "median_width": 0.964239501459046,
+          "p90_width": 31.214184766023102,
+          "below_lower_rate": 0.06029532403609516,
+          "above_upper_rate": 0.06423297785069729,
+          "mean_winkler_score": 14.510322639986422
+        }
+      },
+      {
+        "horizon": 9,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8811320754716981,
+          "coverage_error": 0.0811320754716981,
+          "mean_width": 11.557581352660343,
+          "median_width": 0.9755729160811586,
+          "p90_width": 42.019818477722666,
+          "below_lower_rate": 0.053240360951599675,
+          "above_upper_rate": 0.06562756357670221,
+          "mean_winkler_score": 17.470605858356148
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8781378178835111,
+          "coverage_error": 0.07813781788351104,
+          "mean_width": 10.50969436012152,
+          "median_width": 0.9755729160811586,
+          "p90_width": 37.4707815736985,
+          "below_lower_rate": 0.055291222313371614,
+          "above_upper_rate": 0.06657095980311731,
+          "mean_winkler_score": 17.477699014306832
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8796144380639869,
+          "coverage_error": 0.07961443806398683,
+          "mean_width": 10.654086209004689,
+          "median_width": 0.9769538605606325,
+          "p90_width": 37.67477765541977,
+          "below_lower_rate": 0.053814602132895815,
+          "above_upper_rate": 0.06657095980311731,
+          "mean_winkler_score": 16.779462049236834
+        }
+      },
+      {
+        "horizon": 10,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8876948318293684,
+          "coverage_error": 0.08769483182936832,
+          "mean_width": 12.14474637387583,
+          "median_width": 0.9852367380996141,
+          "p90_width": 45.28390687532573,
+          "below_lower_rate": 0.040976210008203444,
+          "above_upper_rate": 0.07132895816242822,
+          "mean_winkler_score": 17.1020358533684
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.882895816242822,
+          "coverage_error": 0.08289581624282194,
+          "mean_width": 11.009152069194231,
+          "median_width": 0.9852367380996141,
+          "p90_width": 40.381501986464464,
+          "below_lower_rate": 0.044626743232157505,
+          "above_upper_rate": 0.0724774405250205,
+          "mean_winkler_score": 16.901807585577888
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8851927809680066,
+          "coverage_error": 0.08519278096800653,
+          "mean_width": 11.170534971652334,
+          "median_width": 0.9858549738431364,
+          "p90_width": 40.80327613730437,
+          "below_lower_rate": 0.04241181296144381,
+          "above_upper_rate": 0.07239540607054963,
+          "mean_winkler_score": 16.274105493592458
+        }
+      },
+      {
+        "horizon": 11,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8893355209187859,
+          "coverage_error": 0.08933552091878583,
+          "mean_width": 12.780888198593304,
+          "median_width": 0.9891591326673292,
+          "p90_width": 48.74174640498452,
+          "below_lower_rate": 0.0324856439704676,
+          "above_upper_rate": 0.07817883511074651,
+          "mean_winkler_score": 17.136967709348255
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8849466776045939,
+          "coverage_error": 0.08494667760459385,
+          "mean_width": 11.566332808170495,
+          "median_width": 0.9891591326673292,
+          "p90_width": 43.46499816580747,
+          "below_lower_rate": 0.034864643150123054,
+          "above_upper_rate": 0.08018867924528301,
+          "mean_winkler_score": 16.767415375541603
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8869975389663659,
+          "coverage_error": 0.08699753896636586,
+          "mean_width": 11.712029661824984,
+          "median_width": 0.9896145610748973,
+          "p90_width": 43.89800418163215,
+          "below_lower_rate": 0.03281378178835111,
+          "above_upper_rate": 0.08018867924528301,
+          "mean_winkler_score": 16.334275712574083
+        }
+      },
+      {
+        "horizon": 12,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8933962264150943,
+          "coverage_error": 0.09339622641509426,
+          "mean_width": 13.37589735444009,
+          "median_width": 0.9905582666550669,
+          "p90_width": 52.532416134060455,
+          "below_lower_rate": 0.02571780147662018,
+          "above_upper_rate": 0.08088597210828548,
+          "mean_winkler_score": 17.150897224889363
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8884741591468417,
+          "coverage_error": 0.08847415914684165,
+          "mean_width": 12.095228750609367,
+          "median_width": 0.9905582666550669,
+          "p90_width": 46.84529257406484,
+          "below_lower_rate": 0.02797374897456932,
+          "above_upper_rate": 0.083552091878589,
+          "mean_winkler_score": 16.63809744618061
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8901558654634947,
+          "coverage_error": 0.09015586546349463,
+          "mean_width": 12.236493088559492,
+          "median_width": 0.9910832364564801,
+          "p90_width": 47.12418249414229,
+          "below_lower_rate": 0.026292042657916324,
+          "above_upper_rate": 0.083552091878589,
+          "mean_winkler_score": 16.35079639164763
+        }
+      },
+      {
+        "horizon": 13,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8877358490566037,
+          "coverage_error": 0.0877358490566037,
+          "mean_width": 14.058106072336379,
+          "median_width": 0.9908970098354315,
+          "p90_width": 54.276868720859,
+          "below_lower_rate": 0.0234208367514356,
+          "above_upper_rate": 0.08884331419196062,
+          "mean_winkler_score": 18.403117870909842
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.881870385561936,
+          "coverage_error": 0.08187038556193593,
+          "mean_width": 12.701495244369399,
+          "median_width": 0.9908970098354315,
+          "p90_width": 48.40089191298765,
+          "below_lower_rate": 0.026045939294503693,
+          "above_upper_rate": 0.09208367514356029,
+          "mean_winkler_score": 17.847366553392234
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8839622641509434,
+          "coverage_error": 0.08396226415094332,
+          "mean_width": 12.830021581021334,
+          "median_width": 0.9914863879948314,
+          "p90_width": 48.618491649699166,
+          "below_lower_rate": 0.024118129614438065,
+          "above_upper_rate": 0.09191960623461853,
+          "mean_winkler_score": 17.631940339015816
+        }
+      },
+      {
+        "horizon": 14,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8967596390484003,
+          "coverage_error": 0.09675963904840024,
+          "mean_width": 14.30164315132119,
+          "median_width": 0.9906896636704767,
+          "p90_width": 56.05975293518997,
+          "below_lower_rate": 0.021246923707957343,
+          "above_upper_rate": 0.08199343724364233,
+          "mean_winkler_score": 18.76087144928391
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.891591468416735,
+          "coverage_error": 0.09159146841673493,
+          "mean_width": 12.917567203920783,
+          "median_width": 0.9906896636704767,
+          "p90_width": 49.99076229764458,
+          "below_lower_rate": 0.02378999179655455,
+          "above_upper_rate": 0.08461853978671041,
+          "mean_winkler_score": 18.205181843283473
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8934782608695652,
+          "coverage_error": 0.09347826086956512,
+          "mean_width": 13.044610689064813,
+          "median_width": 0.9912745594586632,
+          "p90_width": 50.20850057242178,
+          "below_lower_rate": 0.021944216570959803,
+          "above_upper_rate": 0.08457752255947498,
+          "mean_winkler_score": 18.02307554785198
+        }
+      },
+      {
+        "horizon": 15,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9009844134536505,
+          "coverage_error": 0.1009844134536505,
+          "mean_width": 15.639679370844949,
+          "median_width": 0.9905066880720267,
+          "p90_width": 60.04464640100641,
+          "below_lower_rate": 0.02091878589007383,
+          "above_upper_rate": 0.07809680065627564,
+          "mean_winkler_score": 19.70472993068056
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8951189499589828,
+          "coverage_error": 0.09511894995898273,
+          "mean_width": 14.10911253255242,
+          "median_width": 0.9905066880720267,
+          "p90_width": 53.54425391330275,
+          "below_lower_rate": 0.022928630024610337,
+          "above_upper_rate": 0.08195242001640689,
+          "mean_winkler_score": 19.015649828304458
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8973338802296965,
+          "coverage_error": 0.09733388022969647,
+          "mean_width": 14.242116102276508,
+          "median_width": 0.9908464298277498,
+          "p90_width": 54.03264180242421,
+          "below_lower_rate": 0.020877768662838393,
+          "above_upper_rate": 0.08178835110746513,
+          "mean_winkler_score": 18.771581220036833
+        }
+      },
+      {
+        "horizon": 16,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.901394585726005,
+          "coverage_error": 0.1013945857260049,
+          "mean_width": 15.963167403810306,
+          "median_width": 0.9905526279416179,
+          "p90_width": 61.11487273116762,
+          "below_lower_rate": 0.019196062346185396,
+          "above_upper_rate": 0.07940935192780968,
+          "mean_winkler_score": 20.548736336091732
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8952009844134536,
+          "coverage_error": 0.0952009844134536,
+          "mean_width": 14.397169030330623,
+          "median_width": 0.9905526279416179,
+          "p90_width": 54.49861827052033,
+          "below_lower_rate": 0.021205906480721903,
+          "above_upper_rate": 0.08359310910582445,
+          "mean_winkler_score": 20.00514198180887
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8969237079573421,
+          "coverage_error": 0.09692370795734206,
+          "mean_width": 14.53662352829687,
+          "median_width": 0.9909576818715622,
+          "p90_width": 54.84803233135808,
+          "below_lower_rate": 0.01952420016406891,
+          "above_upper_rate": 0.083552091878589,
+          "mean_winkler_score": 19.793534592748316
+        }
+      },
+      {
+        "horizon": 17,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9058654634946678,
+          "coverage_error": 0.10586546349466774,
+          "mean_width": 15.618032476703235,
+          "median_width": 0.9902263008052304,
+          "p90_width": 60.30360665508401,
+          "below_lower_rate": 0.019196062346185396,
+          "above_upper_rate": 0.07493847415914684,
+          "mean_winkler_score": 19.387096503784377
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8993027071369976,
+          "coverage_error": 0.09930270713699751,
+          "mean_width": 14.090907411140348,
+          "median_width": 0.9902263008052304,
+          "p90_width": 53.77517930680381,
+          "below_lower_rate": 0.022108285479901558,
+          "above_upper_rate": 0.0785890073831009,
+          "mean_winkler_score": 18.747615145444982
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9012715340442986,
+          "coverage_error": 0.10127153404429856,
+          "mean_width": 14.220480759380546,
+          "median_width": 0.99063640881814,
+          "p90_width": 54.016240343128224,
+          "below_lower_rate": 0.02018047579983593,
+          "above_upper_rate": 0.07854799015586546,
+          "mean_winkler_score": 18.57279200661861
+        }
+      },
+      {
+        "horizon": 18,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9158736669401149,
+          "coverage_error": 0.1158736669401148,
+          "mean_width": 17.011849175039075,
+          "median_width": 0.9897344765797944,
+          "p90_width": 66.88528206391149,
+          "below_lower_rate": 0.022600492206726826,
+          "above_upper_rate": 0.06152584085315833,
+          "mean_winkler_score": 21.353256934592427
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9105824446267432,
+          "coverage_error": 0.11058244462674316,
+          "mean_width": 15.32896697521596,
+          "median_width": 0.9897344765797944,
+          "p90_width": 59.64432702251576,
+          "below_lower_rate": 0.0251025430680886,
+          "above_upper_rate": 0.06431501230516817,
+          "mean_winkler_score": 20.693384155924782
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9130434782608695,
+          "coverage_error": 0.11304347826086947,
+          "mean_width": 15.477872489861824,
+          "median_width": 0.9902707022849362,
+          "p90_width": 59.86093278938007,
+          "below_lower_rate": 0.022641509433962263,
+          "above_upper_rate": 0.06431501230516817,
+          "mean_winkler_score": 20.368404555744586
+        }
+      },
+      {
+        "horizon": 19,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9110746513535685,
+          "coverage_error": 0.11107465135356842,
+          "mean_width": 17.549293682170905,
+          "median_width": 0.974321661707222,
+          "p90_width": 71.27215184490662,
+          "below_lower_rate": 0.02502050861361772,
+          "above_upper_rate": 0.06390484003281378,
+          "mean_winkler_score": 23.111059136320296
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9055783429040197,
+          "coverage_error": 0.10557834290401968,
+          "mean_width": 15.809151397840251,
+          "median_width": 0.974321661707222,
+          "p90_width": 63.55627727149351,
+          "below_lower_rate": 0.02793273174733388,
+          "above_upper_rate": 0.06648892534864644,
+          "mean_winkler_score": 22.65686304997392
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.908039376538146,
+          "coverage_error": 0.10803937653814599,
+          "mean_width": 15.952871303506837,
+          "median_width": 0.9755319437212737,
+          "p90_width": 63.86604006482199,
+          "below_lower_rate": 0.025512715340442985,
+          "above_upper_rate": 0.06644790812141099,
+          "mean_winkler_score": 22.120469026047857
+        }
+      },
+      {
+        "horizon": 20,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9111977030352748,
+          "coverage_error": 0.11119770303527476,
+          "mean_width": 16.623271966792142,
+          "median_width": 0.7258808388095888,
+          "p90_width": 67.47988767405681,
+          "below_lower_rate": 0.03314191960623462,
+          "above_upper_rate": 0.05566037735849057,
+          "mean_winkler_score": 22.11336901667386
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9054963084495488,
+          "coverage_error": 0.10549630844954871,
+          "mean_width": 14.974640898766495,
+          "median_width": 0.7258808388095888,
+          "p90_width": 60.17456103464182,
+          "below_lower_rate": 0.035520918785890074,
+          "above_upper_rate": 0.05898277276456112,
+          "mean_winkler_score": 21.731350072765625
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9074241181296144,
+          "coverage_error": 0.10742411812961439,
+          "mean_width": 15.11901039238056,
+          "median_width": 0.7328974804095909,
+          "p90_width": 60.79433151313987,
+          "below_lower_rate": 0.033634126333059886,
+          "above_upper_rate": 0.058941755537325675,
+          "mean_winkler_score": 21.06361833863306
+        }
+      },
+      {
+        "horizon": 21,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9066037735849056,
+          "coverage_error": 0.10660377358490558,
+          "mean_width": 15.308368755563382,
+          "median_width": 0.6142965590719554,
+          "p90_width": 61.03008521056283,
+          "below_lower_rate": 0.03954060705496308,
+          "above_upper_rate": 0.05385561936013126,
+          "mean_winkler_score": 20.70097051381975
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9001230516817064,
+          "coverage_error": 0.10012305168170632,
+          "mean_width": 13.798937231132523,
+          "median_width": 0.6142965590719554,
+          "p90_width": 54.423009789097655,
+          "below_lower_rate": 0.04425758818703856,
+          "above_upper_rate": 0.055619360131255124,
+          "mean_winkler_score": 20.541527969187165
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9026661197703035,
+          "coverage_error": 0.10266611977030349,
+          "mean_width": 13.926677037606394,
+          "median_width": 0.6168133929772578,
+          "p90_width": 54.57408351340835,
+          "below_lower_rate": 0.041755537325676786,
+          "above_upper_rate": 0.05557834290401969,
+          "mean_winkler_score": 19.99739385262831
+        }
+      },
+      {
+        "horizon": 22,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9041017227235439,
+          "coverage_error": 0.1041017227235439,
+          "mean_width": 14.822801618934916,
+          "median_width": 0.5973118763351325,
+          "p90_width": 55.669691906059,
+          "below_lower_rate": 0.04302707136997539,
+          "above_upper_rate": 0.05287120590648072,
+          "mean_winkler_score": 21.078636127732036
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8981952420016407,
+          "coverage_error": 0.09819524200164065,
+          "mean_width": 13.36928093711681,
+          "median_width": 0.5973118763351325,
+          "p90_width": 49.642929009627686,
+          "below_lower_rate": 0.04675963904840033,
+          "above_upper_rate": 0.055045118949958984,
+          "mean_winkler_score": 21.13741169870538
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9002461033634126,
+          "coverage_error": 0.10024610336341255,
+          "mean_width": 13.488821874461879,
+          "median_width": 0.5997671535447786,
+          "p90_width": 49.83854276098455,
+          "below_lower_rate": 0.044708777686628384,
+          "above_upper_rate": 0.055045118949958984,
+          "mean_winkler_score": 20.610976214411927
+        }
+      },
+      {
+        "horizon": 23,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8955701394585726,
+          "coverage_error": 0.09557013945857251,
+          "mean_width": 14.188746718114706,
+          "median_width": 0.5960366492999688,
+          "p90_width": 52.3624840691671,
+          "below_lower_rate": 0.04659557013945857,
+          "above_upper_rate": 0.05783429040196883,
+          "mean_winkler_score": 21.970381910393094
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8905660377358491,
+          "coverage_error": 0.09056603773584904,
+          "mean_width": 12.81614580836383,
+          "median_width": 0.5960366492999688,
+          "p90_width": 46.69375723867633,
+          "below_lower_rate": 0.04979491386382281,
+          "above_upper_rate": 0.05963904840032814,
+          "mean_winkler_score": 22.288607840576624
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8920836751435604,
+          "coverage_error": 0.0920836751435603,
+          "mean_width": 12.93638620816075,
+          "median_width": 0.5985297253623711,
+          "p90_width": 46.95214769308947,
+          "below_lower_rate": 0.048277276456111566,
+          "above_upper_rate": 0.05963904840032814,
+          "mean_winkler_score": 21.65596242700761
+        }
+      },
+      {
+        "horizon": 24,
+        "uncalibrated": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8888843314191961,
+          "coverage_error": 0.08888433141919605,
+          "mean_width": 12.468944035421735,
+          "median_width": 0.5917538218995309,
+          "p90_width": 44.831882258170666,
+          "below_lower_rate": 0.053896636587366695,
+          "above_upper_rate": 0.057219031993437246,
+          "mean_winkler_score": 20.54964129666398
+        },
+        "calibrated_cqr": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8825676784249384,
+          "coverage_error": 0.0825676784249384,
+          "mean_width": 11.302910073484458,
+          "median_width": 0.5917538218995309,
+          "p90_width": 39.9784132462232,
+          "below_lower_rate": 0.05873666940114848,
+          "above_upper_rate": 0.058695652173913045,
+          "mean_winkler_score": 21.1026068470107
+        },
+        "serving_interval": {
+          "n": 24380,
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8844544708777686,
+          "coverage_error": 0.08445447087776858,
+          "mean_width": 11.41999430599788,
+          "median_width": 0.5939613915172364,
+          "p90_width": 40.10966063423817,
+          "below_lower_rate": 0.05701394585726005,
+          "above_upper_rate": 0.058531583264971286,
+          "mean_winkler_score": 20.444903259426273
+        }
+      }
+    ],
+    "by_demand_tier": [
+      {
+        "tier": "Low (expected < 5)",
+        "n": 468412,
+        "nominal_coverage": 0.8,
+        "empirical_coverage": 0.9211228576552266,
+        "coverage_error": 0.12112285765522657,
+        "mean_width": 0.9437530586689804,
+        "median_width": 0.20840983143799086,
+        "p90_width": 2.7717621234872976,
+        "below_lower_rate": 0.018904297925757665,
+        "above_upper_rate": 0.059972844419015736,
+        "mean_winkler_score": 1.4576124689476007
+      },
+      {
+        "tier": "Moderate (5 <= expected < 25)",
+        "n": 38302,
+        "nominal_coverage": 0.8,
+        "empirical_coverage": 0.7694898438723826,
+        "coverage_error": -0.030510156127617427,
+        "mean_width": 14.155071438393378,
+        "median_width": 13.540423855610076,
+        "p90_width": 19.87741434967318,
+        "below_lower_rate": 0.13667693593023864,
+        "above_upper_rate": 0.09383322019737873,
+        "mean_winkler_score": 22.319599318877394
+      },
+      {
+        "tier": "High (expected >= 25)",
+        "n": 78406,
+        "nominal_coverage": 0.8,
+        "empirical_coverage": 0.7933576512001632,
+        "coverage_error": -0.006642348799836828,
+        "mean_width": 66.33084148385147,
+        "median_width": 55.16693062132403,
+        "p90_width": 121.79255015541868,
+        "below_lower_rate": 0.11516975741652424,
+        "above_upper_rate": 0.0914725913833125,
+        "mean_winkler_score": 98.31426036950553
+      }
+    ]
+  },
+  "artifacts": {
+    "lower_model": "C:\\Users\\smile\\OneDrive\\Desktop\\CabCast\\output\\models\\uncertainty\\lightgbm_quantile_lower.txt",
+    "upper_model": "C:\\Users\\smile\\OneDrive\\Desktop\\CabCast\\output\\models\\uncertainty\\lightgbm_quantile_upper.txt",
+    "calibration_json": "C:\\Users\\smile\\OneDrive\\Desktop\\CabCast\\output\\models\\uncertainty\\conformal_calibration.json"
+  },
+  "mlflow_run_id": "3efe2d3d643d40d69c4f600effdf81e6"
+}

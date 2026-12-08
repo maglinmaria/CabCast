@@ -1,0 +1,335 @@
+{
+  "monitoring_timestamp": "2026-12-05T16:19:12.995041+00:00",
+  "monitoring_run_timestamp": "2026-12-05T16:19:12.995041+00:00",
+  "monitoring_run_id": "20261205T161912995041Z",
+  "monitoring_type": "champion_challenger_comparison",
+  "scope": "historical_candidate_validation",
+  "real_time_monitoring": false,
+  "validation_period": "2021-01 through 2021-12; all hourly-zone rows",
+  "final_holdout_period": "2022-01 through 2022-12 (never read)",
+  "final_holdout_accessed": false,
+  "validation_rows": 2321400,
+  "champion_version": "1",
+  "incumbent_model_uri": "models:/CabCast_Demand_Forecaster/1",
+  "challenger_label": "LightGBM Challenger (leaves=47, lr=0.04)",
+  "challenger_version": null,
+  "candidate_model_path": "C:\\Users\\smile\\OneDrive\\Desktop\\CabCast\\output\\candidate_models\\20261205T161649736457Z\\model\\lightgbm_demand_model.txt",
+  "candidate_training_run_id": "e57e53697aec482499c8e4feb189f2ee",
+  "challenger_params": {
+    "num_leaves": 47,
+    "learning_rate": 0.04,
+    "min_data_in_leaf": 80,
+    "feature_fraction": 0.9
+  },
+  "comparison_run_id": "ec6879545d624a33b0765b186439c0e0",
+  "incumbent_metrics": {
+    "n": 2321400,
+    "mae": 2.484096524106593,
+    "rmse": 8.514206813280977,
+    "wape_percent": 20.189628469045797
+  },
+  "candidate_metrics": {
+    "n": 2321400,
+    "mae": 2.4928090701097108,
+    "rmse": 8.619330858827412,
+    "wape_percent": 20.26044015656091
+  },
+  "metric_breakdown": [
+    {
+      "metric": "MAE",
+      "metric_key": "mae",
+      "champion": 2.484096524106593,
+      "challenger": 2.4928090701097108,
+      "absolute_delta": 0.008712546003117883,
+      "relative_change_pct": 0.3507329895826554,
+      "status": "REGRESSED"
+    },
+    {
+      "metric": "RMSE",
+      "metric_key": "rmse",
+      "champion": 8.514206813280977,
+      "challenger": 8.619330858827412,
+      "absolute_delta": 0.10512404554643595,
+      "relative_change_pct": 1.234689829033247,
+      "status": "REGRESSED"
+    },
+    {
+      "metric": "WAPE (%)",
+      "metric_key": "wape_percent",
+      "champion": 20.189628469045797,
+      "challenger": 20.26044015656091,
+      "absolute_delta": 0.07081168751511413,
+      "relative_change_pct": 0.35073298958265,
+      "status": "REGRESSED"
+    }
+  ],
+  "by_horizon_comparison": [
+    {
+      "horizon": 1,
+      "champion_mae": 1.7992629871410875,
+      "challenger_mae": 1.7875289931220173,
+      "champion_rmse": 6.59066161253151,
+      "challenger_rmse": 6.622421813397025,
+      "champion_wape": 27.35338321444068,
+      "challenger_wape": 27.174996598735564
+    },
+    {
+      "horizon": 2,
+      "champion_mae": 1.4623269106465033,
+      "challenger_mae": 1.4638399252855478,
+      "champion_rmse": 6.681711011678835,
+      "challenger_rmse": 6.766509978345837,
+      "champion_wape": 34.786566396858625,
+      "challenger_wape": 34.82255874837548
+    },
+    {
+      "horizon": 3,
+      "champion_mae": 1.07944722047833,
+      "challenger_mae": 1.082902047603225,
+      "champion_rmse": 4.7671829019962795,
+      "challenger_rmse": 4.85768686176056,
+      "champion_wape": 39.71983048361953,
+      "challenger_wape": 39.846955872566504
+    },
+    {
+      "horizon": 4,
+      "champion_mae": 0.8082255416048585,
+      "challenger_mae": 0.8017029201428254,
+      "champion_rmse": 3.6179419962437613,
+      "challenger_rmse": 3.595358973459409,
+      "champion_wape": 47.44328122961938,
+      "challenger_wape": 47.06039978323115
+    },
+    {
+      "horizon": 5,
+      "champion_mae": 0.6211949224663843,
+      "challenger_mae": 0.6153907021960087,
+      "champion_rmse": 2.1912893764704786,
+      "challenger_rmse": 2.132711767056518,
+      "champion_wape": 55.489443190521996,
+      "challenger_wape": 54.97096993951805
+    },
+    {
+      "horizon": 6,
+      "champion_mae": 0.7333040670563232,
+      "challenger_mae": 0.7310294003496318,
+      "champion_rmse": 2.2223303570748936,
+      "challenger_rmse": 2.2143761325904,
+      "champion_wape": 48.06323328365624,
+      "challenger_wape": 47.91414392021504
+    },
+    {
+      "horizon": 7,
+      "champion_mae": 1.3303471359744852,
+      "challenger_mae": 1.3499888921988548,
+      "champion_rmse": 4.315508651247687,
+      "challenger_rmse": 4.4100615404862396,
+      "champion_wape": 30.303945779591377,
+      "challenger_wape": 30.751364877617426
+    },
+    {
+      "horizon": 8,
+      "champion_mae": 2.2552526183601334,
+      "challenger_mae": 2.2406063061578623,
+      "champion_rmse": 7.251748349202411,
+      "challenger_rmse": 7.276606238113814,
+      "champion_wape": 27.366377350955883,
+      "challenger_wape": 27.18865158167213
+    },
+    {
+      "horizon": 9,
+      "champion_mae": 2.7103068707967886,
+      "challenger_mae": 2.713614979610953,
+      "champion_rmse": 8.676159055438648,
+      "challenger_rmse": 8.76738517340852,
+      "champion_wape": 23.359259794222734,
+      "challenger_wape": 23.38777131594386
+    },
+    {
+      "horizon": 10,
+      "champion_mae": 2.6070810318838618,
+      "challenger_mae": 2.615943422848663,
+      "champion_rmse": 8.007163416858747,
+      "challenger_rmse": 8.102591420629675,
+      "champion_wape": 19.58954256681332,
+      "challenger_wape": 19.6561343539214
+    },
+    {
+      "horizon": 11,
+      "champion_mae": 2.6315831929346785,
+      "challenger_mae": 2.605596331337821,
+      "champion_rmse": 8.004788314049698,
+      "challenger_rmse": 7.946515236951266,
+      "champion_wape": 17.564686527174544,
+      "challenger_wape": 17.391235397451812
+    },
+    {
+      "horizon": 12,
+      "champion_mae": 2.7788815111395753,
+      "challenger_mae": 2.748069468184069,
+      "champion_rmse": 8.327204785597921,
+      "challenger_rmse": 8.233854135969706,
+      "champion_wape": 16.897444654169142,
+      "challenger_wape": 16.7100869750326
+    },
+    {
+      "horizon": 13,
+      "champion_mae": 3.022593895511557,
+      "challenger_mae": 3.014286383908597,
+      "champion_rmse": 9.05256736364323,
+      "challenger_rmse": 9.061874973347319,
+      "champion_wape": 16.768466569698955,
+      "challenger_wape": 16.722378925970673
+    },
+    {
+      "horizon": 14,
+      "champion_mae": 3.0765021149864213,
+      "challenger_mae": 3.066128163447603,
+      "champion_rmse": 9.236390766650208,
+      "challenger_rmse": 9.210404730890092,
+      "champion_wape": 16.61497312243819,
+      "challenger_wape": 16.5589475064793
+    },
+    {
+      "horizon": 15,
+      "champion_mae": 3.4134749530493704,
+      "challenger_mae": 3.4327559795680282,
+      "champion_rmse": 10.46522071328552,
+      "challenger_rmse": 10.598653356201158,
+      "champion_wape": 17.019110696350406,
+      "challenger_wape": 17.115243209163236
+    },
+    {
+      "horizon": 16,
+      "champion_mae": 3.5890373209296653,
+      "challenger_mae": 3.631747860498243,
+      "champion_rmse": 11.229095934437066,
+      "challenger_rmse": 11.4408873191049,
+      "champion_wape": 17.54220998559945,
+      "challenger_wape": 17.75096714990672
+    },
+    {
+      "horizon": 17,
+      "champion_mae": 3.4022929532334696,
+      "challenger_mae": 3.4253379569060813,
+      "champion_rmse": 10.387895446346217,
+      "challenger_rmse": 10.567084944923042,
+      "champion_wape": 17.250221384188357,
+      "challenger_wape": 17.367063590493427
+    },
+    {
+      "horizon": 18,
+      "champion_mae": 3.6363604552298554,
+      "challenger_mae": 3.670420948058602,
+      "champion_rmse": 11.473550560355406,
+      "challenger_rmse": 11.693785774096487,
+      "champion_wape": 17.424259081499738,
+      "challenger_wape": 17.587465908435195
+    },
+    {
+      "horizon": 19,
+      "champion_mae": 3.847234958202098,
+      "challenger_mae": 3.8980571763102883,
+      "champion_rmse": 12.160854692217777,
+      "challenger_rmse": 12.383554918627759,
+      "champion_wape": 18.06917420911014,
+      "challenger_wape": 18.30786914785634
+    },
+    {
+      "horizon": 20,
+      "champion_mae": 3.4196637313449663,
+      "challenger_mae": 3.46102820555975,
+      "champion_rmse": 10.762589500584106,
+      "challenger_rmse": 10.94017914730376,
+      "champion_wape": 18.311506864973026,
+      "challenger_wape": 18.53300403927329
+    },
+    {
+      "horizon": 21,
+      "champion_mae": 3.0001283777914085,
+      "challenger_mae": 3.0445451657601703,
+      "champion_rmse": 9.530545710710323,
+      "challenger_rmse": 9.79167114198665,
+      "champion_wape": 19.82413124539294,
+      "challenger_wape": 20.117626764021296
+    },
+    {
+      "horizon": 22,
+      "champion_mae": 2.9293237752099968,
+      "challenger_mae": 2.9553987733650158,
+      "champion_rmse": 9.713417582358517,
+      "challenger_rmse": 9.950685668455243,
+      "champion_wape": 21.33831099937319,
+      "challenger_wape": 21.528251225390026
+    },
+    {
+      "horizon": 23,
+      "champion_mae": 2.956215782607018,
+      "challenger_mae": 2.9727705455246505,
+      "champion_rmse": 9.988461437607814,
+      "challenger_rmse": 10.199720142928674,
+      "champion_wape": 23.973128661504138,
+      "challenger_wape": 24.107377813315072
+    },
+    {
+      "horizon": 24,
+      "champion_mae": 2.508274249979386,
+      "challenger_mae": 2.4987271346885485,
+      "champion_rmse": 8.428957680359582,
+      "challenger_rmse": 8.42622269340963,
+      "champion_wape": 25.956723979840856,
+      "challenger_wape": 25.857926236169074
+    }
+  ],
+  "comparison": {
+    "accepted": false,
+    "reasons": [
+      "rmse regressed by 1.23%, exceeding the 1.00% limit.",
+      "No metric improved by at least 0.50% over the incumbent."
+    ],
+    "relative_change": {
+      "mae": 0.0035073298958265544,
+      "rmse": 0.01234689829033247,
+      "wape_percent": 0.0035073298958265
+    },
+    "relative_improvement": {
+      "mae": -0.0035073298958265544,
+      "rmse": -0.01234689829033247,
+      "wape_percent": -0.0035073298958265
+    },
+    "criteria": {
+      "maximum_relative_regression_each_metric": 0.01,
+      "minimum_relative_improvement_one_or_more_metrics": 0.005,
+      "metrics": [
+        "mae",
+        "rmse",
+        "wape_percent"
+      ],
+      "same_validation_row_count_required": true
+    }
+  },
+  "decision": "REJECTED",
+  "status": "REJECTED",
+  "decision_reasons": [
+    "rmse regressed by 1.23%, exceeding the 1.00% limit.",
+    "No metric improved by at least 0.50% over the incumbent."
+  ],
+  "approval": false,
+  "promotion_status": "BLOCKED_FAILED_GATE",
+  "registration": null,
+  "report_path": "C:\\Users\\smile\\OneDrive\\Desktop\\CabCast\\output\\model_evaluation\\retraining\\comparison_20261205T161912995041Z.json",
+  "model_provenance": {
+    "incumbent": {
+      "name": "CabCast_Demand_Forecaster",
+      "version": "1",
+      "model_uri": "models:/CabCast_Demand_Forecaster/1",
+      "run_id": "0d243674a762483096f3a4274a7bf491"
+    },
+    "candidate": {
+      "label": "LightGBM Challenger (leaves=47, lr=0.04)",
+      "version": null,
+      "training_run_id": "e57e53697aec482499c8e4feb189f2ee",
+      "artifact_path": "C:\\Users\\smile\\OneDrive\\Desktop\\CabCast\\output\\candidate_models\\20261205T161649736457Z\\model\\lightgbm_demand_model.txt"
+    }
+  }
+}

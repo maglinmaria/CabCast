@@ -1,0 +1,31 @@
+artifact_path: file:C:/Users/smile/OneDrive/Desktop/CabCast/mlruns/1/models/m-5f5efa4ac501417998a1beebf5de7e0d/artifacts
+flavors:
+  lightgbm:
+    code: null
+    data: model.lgb
+    lgb_version: 4.7.0
+    model_class: lightgbm.basic.Booster
+    serialization_format: skops
+    skops_trusted_types:
+    - lightgbm.sklearn.LGBMClassifier
+    - lightgbm.sklearn.LGBMRegressor
+    - collections.OrderedDict
+    - lightgbm.basic.Booster
+  python_function:
+    data: model.lgb
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.lightgbm
+    python_version: 3.13.5
+metadata:
+  evaluation_report: lightgbm_final_test_report_2022.md
+  feature_contract: contract/feature_input_contract.json
+  source_run_id: 93ab2e0a522949c892af67ebf8315098
+mlflow_version: 3.18.0
+model_id: m-5f5efa4ac501417998a1beebf5de7e0d
+model_size_bytes: 3994571
+model_uuid: m-5f5efa4ac501417998a1beebf5de7e0d
+prompts: null
+run_id: 0d243674a762483096f3a4274a7bf491
+utc_time_created: '2026-12-05 08:21:59.815337'

@@ -11,15 +11,32 @@ venv/
 # Data files
 data/raw/
 data/bronze/
+!data/
+!data/bronze/
+data/bronze/*
+!data/bronze/reference/
+data/bronze/reference/*
+!data/bronze/reference/taxi_zones.zip
+!data/bronze/reference/taxi_zones_source.md
+!data/bronze/reference/taxi_zone_lookup.csv
 data/silver/
-data/gold/
-data/quarantine/
+!data/gold/
+data/quarantine/*
+!data/quarantine/history/
 
 # ML artifacts
-mlruns/
-models/
+mlruns/*
+!mlruns/1/
+mlruns/1/*
+!mlruns/1/models/
+mlruns/1/models/*
+!mlruns/1/models/m-5f5efa4ac501417998a1beebf5de7e0d/
+/models/
 *.joblib
 *.pkl
+*.db-journal
+*.db-wal
+*.db-shm
 
 # Notebooks
 .ipynb_checkpoints/
@@ -27,6 +44,26 @@ models/
 # IDE
 .vscode/
 
+# Local outputs, logs, and temporary verification artifacts
+output/candidate_models/
+output/demand_explorer/
+output/final_integration/
+output/forecast_positioning/
+output/mlops_monitoring/
+logs/
+*.log
+*.err.log
+airflow-webserver.pid
+airflow.cfg
+webserver_config.py
+.pytest_cache/
+.tmp_*/
+.tmp_*.png
+
 # OS
 .DS_Store
 Thumbs.db
+.streamlit/secrets.toml
+# Deployment: retain Gold aggregates required by dashboard
+!data/gold/
+!data/gold/**

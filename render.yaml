@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: cabcast-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeploy: false
+    healthCheckPath: /health
+    envVars:
+      - key: CABCAST_BASE_DIR
+        value: /app
+      - key: MLFLOW_DISABLE_AGENT_HINT
+        value: "1"
+      - key: CARTO_API_KEY
+        sync: false
+      - key: CABCAST_CORS_ORIGINS
+        sync: false
