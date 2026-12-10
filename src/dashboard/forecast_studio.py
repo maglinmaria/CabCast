@@ -12,7 +12,13 @@ import pandas as pd
 import plotly.graph_objects as go
 
 from src.dashboard.components import section_heading, status_panel, subsection
-from src.dashboard.data import FEATURE_DIR, GOLD_DIR, query_gold_demand
+from src.dashboard.data import FEATURE_DIR, GOLD_DIR, gold_data_availability, query_gold_demand
+from src.dashboard.forecast_evaluation import (
+    MAX_BACKTEST_ORIGINS,
+    evaluate_forecast_against_gold,
+    run_historical_backtest,
+    select_backtest_origin_dates,
+)
 
 FORECAST_COLUMNS = (
     "forecast_timestamp", "pickup_zone_id", "predicted_pickup_count",
@@ -987,3 +993,322 @@ def render_forecast_studio(
         file_name="cabcast_forecast.csv", mime="text/csv", key="download_forecast_csv",
     )
     st.caption("Predictions are model outputs, not observed pickups. Historical feature coverage ends in December 2022; no current-date forecasts are available from these data.")
+
+    eval_gold_periods = (
+        tuple(gold_availability.get("periods", ()))
+        if gold_availability is not None
+        else tuple(gold_data_availability(gold_dir).get("periods", ()))
+    )
+    _render_forecast_evaluation_section(
+        st,
+        result=result,
+        request=request,
+        zone_select_options=zone_select_options,
+        labels=labels,
+        gold_dir=gold_dir,
+        gold_periods=eval_gold_periods,
+        confidence_level=summary.get("confidence_level") or 0.80,
+    )
+    _render_historical_backtest_section(
+        st,
+        api_url=api_url,
+        zone_ids=selected_valid or result_zones,
+        valid_zone_ids=valid_zone_ids,
+        available_periods=periods,
+        gold_periods=eval_gold_periods,
+        gold_dir=gold_dir,
+        min_date=min_date,
+        max_date=max_date,
+        include_uncertainty=include_uncertainty,
+        labels=labels,
+    )
+
+
+def build_actual_vs_predicted_figure(
+    eval_frame: pd.DataFrame,
+    *,
+    zone_label: str,
+    confidence_level: float = 0.80,
+) -> go.Figure:
+    """Plot actual Gold pickups against predicted pickups (and CQR bounds if present)."""
+    figure = go.Figure()
+    has_uncertainty = {"predicted_lower", "predicted_upper"}.issubset(eval_frame.columns)
+    if has_uncertainty:
+        conf_pct = int(round(float(confidence_level) * 100))
+        figure.add_trace(go.Scatter(
+            x=eval_frame["forecast_timestamp"],
+            y=eval_frame["predicted_upper"],
+            mode="lines",
+            line=dict(width=0),
+            showlegend=False,
+            hovertemplate="%{x|%Y-%m-%d %H:%M}<br>Upper bound (P90) %{y:,.1f}<extra></extra>",
+        ))
+        figure.add_trace(go.Scatter(
+            x=eval_frame["forecast_timestamp"],
+            y=eval_frame["predicted_lower"],
+            mode="lines",
+            line=dict(width=0),
+            fill="tonexty",
+            fillcolor="rgba(242, 184, 75, 0.22)",
+            name=f"Calibrated {conf_pct}% CQR prediction interval",
+            hovertemplate="%{x|%Y-%m-%d %H:%M}<br>Lower bound (P10) %{y:,.1f}<extra></extra>",
+        ))
+
+    figure.add_trace(go.Scatter(
+        x=eval_frame["forecast_timestamp"],
+        y=eval_frame["predicted_pickup_count"],
+        mode="lines+markers",
+        name="Predicted pickups",
+        line=dict(color=TEAL, width=2.8),
+        marker=dict(symbol="circle", size=7, color=TEAL),
+        hovertemplate="%{x|%Y-%m-%d %H:%M}<br>Predicted pickups %{y:,.1f}<extra></extra>",
+    ))
+    figure.add_trace(go.Scatter(
+        x=eval_frame["forecast_timestamp"],
+        y=eval_frame["actual_pickup_count"],
+        mode="lines+markers",
+        name="Actual pickups (Gold)",
+        line=dict(color=NAVY, width=2.8, dash="dash"),
+        marker=dict(symbol="diamond", size=7, color=NAVY),
+        connectgaps=False,
+        hovertemplate="%{x|%Y-%m-%d %H:%M}<br>Actual pickups %{y:,.1f}<extra></extra>",
+    ))
+    figure.update_layout(
+        title=f"Actual vs Predicted hourly pickups — {zone_label}",
+        xaxis_title="Target timestamp",
+        yaxis_title="Pickup count",
+        hovermode="x unified",
+    )
+    return _style_figure(figure, height=400)
+
+
+def format_comparison_table(eval_frame: pd.DataFrame) -> pd.DataFrame:
+    """Format hourly Actual vs Predicted evaluation rows without fabricating missing actuals."""
+    table = pd.DataFrame({
+        "Timestamp": pd.to_datetime(eval_frame["forecast_timestamp"]),
+        "Actual pickups": eval_frame["actual_pickup_count"],
+        "Predicted pickups": eval_frame["predicted_pickup_count"],
+        "Prediction error (Predicted - Actual)": eval_frame["prediction_error"],
+    })
+    if {"predicted_lower", "predicted_upper"}.issubset(eval_frame.columns):
+        table["Lower bound (P10)"] = eval_frame["predicted_lower"]
+        table["Upper bound (P90)"] = eval_frame["predicted_upper"]
+    table["Observation status"] = np.where(
+        eval_frame["is_actual_missing"], "Missing actual", "Matched"
+    )
+    return table
+
+
+def _format_metric_value(value: float | None, *, suffix: str = "") -> str:
+    if value is None or not np.isfinite(value):
+        return "N/A"
+    return f"{value:,.2f}{suffix}"
+
+
+def _render_forecast_evaluation_section(
+    st,
+    *,
+    result: pd.DataFrame,
+    request: Mapping,
+    zone_select_options: list[int],
+    labels: Mapping[int, str],
+    gold_dir: Path,
+    gold_periods: tuple[tuple[int, int], ...],
+    confidence_level: float,
+) -> None:
+    st.markdown('<div class="cc-rule"></div>', unsafe_allow_html=True)
+    subsection(
+        st,
+        "Forecast Evaluation — Actual vs Predicted",
+        "Compare the submitted 24-hour forecast for one selected taxi zone against actual Gold outcomes retrieved separately for evaluation.",
+    )
+    eval_zone = st.selectbox(
+        "Taxi zone for Actual vs Predicted evaluation",
+        options=zone_select_options,
+        format_func=lambda zone: labels.get(int(zone), f"Zone {zone}"),
+        key="forecast_eval_zone",
+    )
+    zone_label = labels.get(int(eval_zone), f"Zone {eval_zone}")
+    try:
+        eval_result = evaluate_forecast_against_gold(
+            result,
+            origin_timestamp=request["origin_timestamp"],
+            zone_id=int(eval_zone),
+            available_periods=gold_periods,
+            gold_dir=gold_dir,
+        )
+    except Exception:
+        st.warning("Actual Gold outcomes could not be retrieved for this selection.")
+        return
+
+    status = eval_result["actuals_status"]
+    if status in {"unavailable", "invalid"}:
+        st.info(eval_result["status_message"])
+    elif status == "incomplete":
+        st.warning(eval_result["status_message"])
+
+    metrics = eval_result["metrics"]
+    target_date_str = eval_result["target_date"].isoformat()
+    st.markdown(
+        f'<div class="cc-note"><strong>Evaluation of this selected historical forecast only</strong> '
+        f'({escape(zone_label)} · target date <strong>{target_date_str}</strong> · '
+        f'{metrics["matched_count"]} of {metrics["total_count"]} matched hourly observations).<br>'
+        f'<span style="font-size:.88rem;color:#4D5E69">'
+        f'These metrics evaluate only this selected historical forecast and do not represent overall model performance. '
+        f'Missing actual hours are never substituted with zero.</span></div>',
+        unsafe_allow_html=True,
+    )
+
+    m_cols = st.columns(3, gap="medium")
+    m_cols[0].metric("MAE (Mean Absolute Error)", _format_metric_value(metrics["mae"]))
+    m_cols[1].metric("RMSE (Root Mean Squared Error)", _format_metric_value(metrics["rmse"]))
+    wape_display = (
+        "N/A (zero actuals)"
+        if metrics["matched_count"] > 0 and metrics["wape_percent"] is None
+        else _format_metric_value(metrics["wape_percent"], suffix="%")
+    )
+    m_cols[2].metric("WAPE (Weighted Absolute % Error)", wape_display)
+    if metrics.get("wape_note"):
+        st.caption(metrics["wape_note"])
+
+    if eval_result["has_uncertainty"] and eval_result["interval_coverage"] is not None:
+        cov = eval_result["interval_coverage"]
+        conf_pct = int(round(cov["confidence_level"] * 100))
+        st.caption(
+            f'Observed empirical interval coverage (calibrated {conf_pct}% CQR prediction interval): '
+            f'{cov["covered_count"]} of {cov["matched_count"]} matched hours ({cov["coverage_rate"]:.1%}) '
+            f'fell within [Lower P10, Upper P90].'
+        )
+
+    eval_frame = eval_result["frame"]
+    figure = build_actual_vs_predicted_figure(
+        eval_frame, zone_label=zone_label, confidence_level=confidence_level,
+    )
+    st.plotly_chart(figure, use_container_width=True, config={"displayModeBar": False})
+
+    comparison_df = format_comparison_table(eval_frame)
+    st.dataframe(comparison_df, hide_index=True, use_container_width=True, height=380)
+
+
+def _render_historical_backtest_section(
+    st,
+    *,
+    api_url: str,
+    zone_ids: list[int],
+    valid_zone_ids: tuple[int, ...],
+    available_periods: tuple[tuple[int, int], ...],
+    gold_periods: tuple[tuple[int, int], ...],
+    gold_dir: Path,
+    min_date: date,
+    max_date: date,
+    include_uncertainty: bool,
+    labels: Mapping[int, str],
+) -> None:
+    st.markdown('<div class="cc-rule"></div>', unsafe_allow_html=True)
+    with st.expander("Historical Backtesting — Multi-Origin Evaluation", expanded=False):
+        st.caption(
+            f"Run independent historical 24-hour forecasts across multiple 23:00 origin dates (up to {MAX_BACKTEST_ORIGINS} origins per run) "
+            "and score them against separately retrieved Gold actuals. Target-day actuals are never passed to the forecast API."
+        )
+        default_end = max(min_date, max_date - timedelta(days=1))
+        default_start = max(min_date, default_end - timedelta(days=2))
+        b_cols = st.columns(3, gap="medium")
+        bt_start = b_cols[0].date_input(
+            "Start origin date",
+            value=default_start,
+            min_value=min_date,
+            max_value=max_date,
+            format="YYYY-MM-DD",
+            key="backtest_start_date",
+        )
+        bt_end = b_cols[1].date_input(
+            "End origin date",
+            value=default_end,
+            min_value=min_date,
+            max_value=max_date,
+            format="YYYY-MM-DD",
+            key="backtest_end_date",
+        )
+        cadence_label = b_cols[2].selectbox(
+            "Origin cadence",
+            options=["Daily (every 1 day)", "Weekly (every 7 days)"],
+            key="backtest_cadence",
+        )
+        step_days = 7 if cadence_label.startswith("Weekly") else 1
+        candidate_dates, bt_error = select_backtest_origin_dates(
+            bt_start, bt_end, step_days=step_days, available_periods=available_periods,
+        )
+        if bt_error:
+            st.warning(bt_error)
+        elif candidate_dates:
+            zone_preview = ", ".join(labels.get(z, f"Zone {z}") for z in zone_ids[:4])
+            if len(zone_ids) > 4:
+                zone_preview += f" (+{len(zone_ids) - 4} more)"
+            st.caption(
+                f"Selected {len(candidate_dates)} origin date(s): "
+                f"{', '.join(day.isoformat() for day in candidate_dates)} · Zones: {zone_preview}"
+            )
+        run_bt = st.button(
+            "Run Historical Backtest",
+            disabled=bool(bt_error) or not zone_ids,
+            key="run_historical_backtest",
+        )
+        if run_bt:
+            with st.spinner(f"Running {len(candidate_dates)} independent forecast(s) via FastAPI…"):
+                try:
+                    bt_result = run_historical_backtest(
+                        candidate_dates,
+                        zone_ids,
+                        base_url=api_url,
+                        valid_zone_ids=valid_zone_ids,
+                        available_periods=available_periods,
+                        gold_periods=gold_periods,
+                        gold_dir=gold_dir,
+                        include_uncertainty=include_uncertainty,
+                    )
+                    st.session_state["backtest_result"] = bt_result
+                    st.session_state.pop("backtest_error", None)
+                except Exception as exc:
+                    st.session_state["backtest_error"] = str(exc)
+
+        if st.session_state.get("backtest_error"):
+            st.error(st.session_state["backtest_error"])
+        if "backtest_result" in st.session_state:
+            bt_result = st.session_state["backtest_result"]
+            agg = bt_result["aggregate_metrics"]
+            st.caption(
+                f'Aggregate metrics across {agg["origins_requested"]} historical origin(s) '
+                f'({agg["matched_observations"]} of {agg["expected_observations"]} zone-hour observations matched). '
+                "These metrics evaluate only the backtested historical window and zones, not overall model performance."
+            )
+            agg_cols = st.columns(3, gap="medium")
+            agg_cols[0].metric("Aggregate MAE", _format_metric_value(agg["mae"]))
+            agg_cols[1].metric("Aggregate RMSE", _format_metric_value(agg["rmse"]))
+            agg_wape = (
+                "N/A (zero actuals)"
+                if agg["matched_observations"] > 0 and agg["wape_percent"] is None
+                else _format_metric_value(agg["wape_percent"], suffix="%")
+            )
+            agg_cols[2].metric("Aggregate WAPE", agg_wape)
+            if agg.get("wape_note"):
+                st.caption(agg["wape_note"])
+            for warning_text in bt_result.get("warnings", []):
+                st.warning(warning_text)
+            per_origin = bt_result["per_origin"].rename(columns={
+                "origin_date": "Origin date",
+                "target_date": "Target date",
+                "matched_observations": "Matched obs",
+                "expected_observations": "Expected obs",
+                "missing_observations": "Missing obs",
+                "mae": "MAE",
+                "rmse": "RMSE",
+                "wape_percent": "WAPE (%)",
+                "actual_sum": "Total actual",
+                "predicted_sum": "Total predicted",
+                "actuals_status": "Actuals status",
+            })
+            display_cols = [
+                "Origin date", "Target date", "Matched obs", "Expected obs",
+                "MAE", "RMSE", "WAPE (%)", "Total actual", "Total predicted", "Actuals status",
+            ]
+            st.dataframe(per_origin[display_cols], hide_index=True, use_container_width=True)
